@@ -173,7 +173,6 @@ function paymentPeriod(payment) {
     const prevStart = s.prev_fee_start_date || '';
     if (curStart && pd >= curStart && pd <= addYearMinusDay(curStart)) return 'current';
     if (prevStart && pd >= prevStart && pd <= addYearMinusDay(prevStart)) return 'prev';
-    if (curStart && pd < curStart) return 'prev';
     if (!curStart) return 'current';
     return null;
 }
